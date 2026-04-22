@@ -1,0 +1,36 @@
+services:
+  - type: worker
+    name: bybit-radar-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bybit_radar_bot.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      - key: SCAN_INTERVAL_SEC
+        value: "120"
+      - key: MAX_SYMBOLS
+        value: "80"
+      - key: MIN_TURNOVER_24H
+        value: "5000000"
+      - key: MAX_LISTING_AGE_DAYS
+        value: "14"
+      - key: MIN_15M_PCT
+        value: "4.0"
+      - key: MIN_30M_PCT
+        value: "6.0"
+      - key: MIN_VOL_RATIO
+        value: "1.8"
+      - key: MAX_DISTANCE_FROM_HIGH_PCT
+        value: "7.0"
+      - key: ALERT_COOLDOWN_MIN
+        value: "90"
+      - key: LOG_LEVEL
+        value: "INFO"
+      - key: BYBIT_CATEGORY
+        value: "linear"
+      - key: QUOTE_COIN
+        value: "USDT"
